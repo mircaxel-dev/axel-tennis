@@ -162,6 +162,62 @@ document.getElementById('logout-btn').addEventListener('click', () => {
   document.getElementById('signin-area').hidden = false;
 });
 
+let clubSearchTimer = null;
+
+function clubCard(c, sourceLabel, badgeClass) {
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.innerHTML = `
+    <h3>${c.name}</h3>
+    ${c.owner ? `<p class="meta">👥 ${c.owner}</p>` : ''}
+    <p class="meta">📍 ${c.commune || '—'}${c.dep ? `, ${c.dep}` : ''}</p>
+    <span class="badge ${badgeClass}">${sourceLabel}</span>
+    <a href="https://www.openstreetmap.org/?mlat=${c.lat}&mlon=${c.lon}#map=17/${c.lat}/${c.lon}" target="_blank" rel="noopener">Voir sur la carte →</a>`;
+  return card;
+}
+
+async function loadClubs() {
+  const q = document.getElementById('club-search').value.trim();
+  try {
+    const res = await fetch(`/api/clubs?q=${encodeURIComponent(q)}`);
+    const data = await res.json();
+    const count = document.getElementById('clubs-count');
+    if (!q) {
+      count.textContent = `${data.total} sites de tennis répertoriés dans le recensement officiel`;
+    } else {
+      count.textContent = `${data.local.length} résultat(s) dans le recensement officiel`
+        + (data.osmError ? ' — recherche nationale momentanément indisponible' : ` · ${data.osm.length} lieu(x) trouvé(s) dans toute la France`);
+    }
+    const list = document.getElementById('clubs-list');
+    list.innerHTML = '';
+    data.local.slice(0, 120).forEach((c) => list.appendChild(clubCard(c, 'Officiel', 'green')));
+    if (data.local.length > 120) {
+      const p = document.createElement('p');
+      p.className = 'meta';
+      p.textContent = `… et ${data.local.length - 120} autres, précise ta recherche.`;
+      list.appendChild(p);
+    }
+    const osmArea = document.getElementById('osm-area');
+    osmArea.hidden = !data.osm.length;
+    const osmList = document.getElementById('osm-list');
+    osmList.innerHTML = '';
+    data.osm.forEach((c) => osmList.appendChild(clubCard(c, 'OpenStreetMap', 'orange')));
+  } catch {
+    document.getElementById('clubs-count').textContent = 'Erreur lors de la recherche. Réessaie.';
+  }
+}
+
+function onClubSearchInput() {
+  clearTimeout(clubSearchTimer);
+  clubSearchTimer = setTimeout(loadClubs, 350);
+}
+
+document.getElementById('club-search-btn').addEventListener('click', () => {
+  clearTimeout(clubSearchTimer);
+  loadClubs();
+});
+document.getElementById('club-search').addEventListener('input', onClubSearchInput);
+
 function statusBadge(status) {
   if (status === 'Inscriptions ouvertes') return `<span class="badge green">${status}</span>`;
   return `<span class="badge grey">${status}</span>`;

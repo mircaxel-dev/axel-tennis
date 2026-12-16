@@ -6,6 +6,7 @@ COPY package.json package-lock.json* ./
 RUN npm install --omit=dev
 
 COPY index.js data.js ./
+COPY data ./data
 COPY public ./public
 
 ENV PORT=8080

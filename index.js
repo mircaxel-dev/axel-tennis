@@ -1,6 +1,7 @@
 const express = require('express');
 const path = require('path');
 const { players, tournaments, courts, clubPlayers } = require('./data');
+const franceClubs = require('./data/clubs.json');
 
 const app = express();
 const PORT = process.env.PORT || 8080;
@@ -28,6 +29,56 @@ app.get('/api/courts', (req, res) => {
 
 app.get('/api/config', (req, res) => {
   res.json({ googleClientId: process.env.GOOGLE_CLIENT_ID || '' });
+});
+
+const nominatimCache = new Map();
+
+async function searchFranceTennis(query) {
+  const key = query.toLowerCase().trim();
+  if (nominatimCache.has(key)) return nominatimCache.get(key);
+  const url = `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(`tennis ${key}`)}&countrycodes=fr&format=jsonv2&limit=30`;
+  const resp = await fetch(url, {
+    headers: { 'User-Agent': 'axel-tennis-site/1.0 (club directory demo)', 'Accept-Language': 'fr' },
+    signal: AbortSignal.timeout(15000),
+  });
+  if (!resp.ok) throw new Error(`nominatim ${resp.status}`);
+  const raw = await resp.json();
+  const results = raw
+    .filter((r) => r.name && r.lat && r.lon)
+    .filter((r) => !/^(all[eé]e|rue|avenue|chemin|route|impasse|place|boulevard|quai)\b/i.test(r.name))
+    .filter((r) => ['pitch', 'sports_centre', 'stadium', 'recreational_ground', 'track'].includes(r.type) || /tennis|club/i.test(r.name))
+    .map((r) => {
+      const parts = r.display_name.split(',').map((s) => s.trim());
+      return {
+        name: r.name,
+        owner: '',
+        commune: parts.length > 5 ? parts[parts.length - 5] : (parts[1] || ''),
+        dep: parts.length > 3 ? parts[parts.length - 3] : '',
+        source: 'osm',
+        lat: parseFloat(r.lat),
+        lon: parseFloat(r.lon),
+      };
+    });
+  nominatimCache.set(key, results);
+  return results;
+}
+
+app.get('/api/clubs', async (req, res) => {
+  const q = (req.query.q || '').trim();
+  const needle = q.toLowerCase();
+  const local = needle
+    ? franceClubs.filter((c) => `${c.name} ${c.owner} ${c.commune} ${c.cp} ${c.dep}`.toLowerCase().includes(needle))
+    : franceClubs;
+  let osm = [];
+  let osmError = false;
+  if (needle) {
+    try {
+      osm = await searchFranceTennis(needle);
+    } catch {
+      osmError = true;
+    }
+  }
+  res.json({ local, osm, osmError, total: franceClubs.length });
 });
 
 async function verifyGoogleToken(credential, clientId) {
