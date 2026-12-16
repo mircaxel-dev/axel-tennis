@@ -12,11 +12,18 @@ const players = [
 ];
 
 const tournaments = [
-  { id: 1, name: 'Open du Printemps', place: 'TC Central', date: '2026-04-18', category: 'Tournoi club', status: 'Inscriptions ouvertes' },
-  { id: 2, name: 'Championnat Régional', place: 'Racquet Club', date: '2026-05-09', category: 'Régional', status: 'Inscriptions ouvertes' },
-  { id: 3, name: 'Tournoi de Double', place: 'AS Tennis Sud', date: '2026-06-06', category: 'Tournoi club', status: 'Bientôt' },
-  { id: 4, name: 'Critérium Jeunes', place: 'TC Central', date: '2026-06-20', category: 'Junior', status: 'Bientôt' },
-  { id: 5, name: 'Open d\'Été', place: 'Racquet Club', date: '2026-07-11', category: 'Régional', status: 'Bientôt' },
+  { id: 1, name: 'Open d\'Australie', place: 'Melbourne Park, Melbourne', date: '2027-01-18', category: 'Grand Chelem', type: 'Simple, Double, Mixte', status: 'À venir' },
+  { id: 2, name: 'BNP Paribas Open (Indian Wells)', place: 'Indian Wells, Californie', date: '2027-03-10', category: 'Masters 1000', type: 'Simple, Double', status: 'À venir' },
+  { id: 3, name: 'Miami Open', place: 'Miami Gardens, Floride', date: '2027-03-24', category: 'Masters 1000', type: 'Simple, Double', status: 'À venir' },
+  { id: 4, name: 'Monte-Carlo Masters', place: 'Roquebrune-Cap-Martin, Monaco', date: '2027-04-11', category: 'Masters 1000', type: 'Simple, Double', status: 'À venir' },
+  { id: 5, name: 'Interclubs Nationaux', place: 'Clubs de France (FFT)', date: '2027-01-24', category: 'Championnat par équipes', type: 'Équipes (simple et double)', status: 'Inscriptions ouvertes' },
+  { id: 6, name: 'Championnats de France individuels', place: 'Longchamp, Paris (FFT)', date: '2027-08-18', category: 'Championnat individuel', type: 'Simple, Double, Mixte', status: 'Inscriptions ouvertes' },
+  { id: 7, name: 'Roland-Garros', place: 'Stade Roland-Garros, Paris', date: '2027-05-24', category: 'Grand Chelem', type: 'Simple, Double, Mixte', status: 'À venir' },
+  { id: 8, name: 'Wimbledon', place: 'All England Club, Londres', date: '2027-06-28', category: 'Grand Chelem', type: 'Simple, Double, Mixte', status: 'À venir' },
+  { id: 9, name: 'US Open', place: 'USTA Billie Jean King Center, New York', date: '2027-08-30', category: 'Grand Chelem', type: 'Simple, Double, Mixte', status: 'À venir' },
+  { id: 10, name: 'Coupe Davis — phase finale', place: 'Site à définir (ITF)', date: '2027-09-14', category: 'Compétition par équipes', type: 'Équipes (simple et double)', status: 'À venir' },
+  { id: 11, name: 'Billie Jean King Cup — phase finale', place: 'Site à définir (ITF)', date: '2027-11-08', category: 'Compétition par équipes', type: 'Équipes (simple et double)', status: 'À venir' },
+  { id: 12, name: 'ATP Finals', place: 'Pala Alpitour, Turin', date: '2027-11-14', category: 'Masters (finale de saison)', type: 'Simple, Double', status: 'À venir' },
 ];
 
 const courts = [
