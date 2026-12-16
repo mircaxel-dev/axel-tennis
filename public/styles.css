@@ -159,6 +159,22 @@ tbody tr:hover { background: #f7faf7; }
 
 .result-count { color: var(--muted); font-size: 0.88rem; margin-bottom: 14px; }
 
+.filter-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+
+.chip {
+  background: #fff;
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 7px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.88rem;
+  transition: all 0.2s;
+}
+
+.chip:hover { border-color: var(--green); }
+.chip.active { background: var(--green); border-color: var(--green); color: #fff; font-weight: 600; }
+
 footer {
   text-align: center;
   padding: 18px;

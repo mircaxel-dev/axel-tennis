@@ -23,19 +23,29 @@
   <main>
     <section id="classement" class="tab active">
       <h1>Classement</h1>
-      <p class="subtitle">Classement du club, mis à jour après chaque match.</p>
+      <p class="subtitle">Les meilleurs joueurs et joueuses du monde, avec les Français en vue.</p>
+      <div class="filter-chips">
+        <button class="chip active" data-filter="all">Tous</button>
+        <button class="chip" data-filter="ATP">ATP</button>
+        <button class="chip" data-filter="WTA">WTA</button>
+        <button class="chip" data-filter="FR">🇫🇷 France</button>
+        <button class="chip" data-filter="top10">Top 10</button>
+      </div>
+      <div class="search-bar">
+        <input id="player-search" type="search" placeholder="Rechercher un joueur, un pays, un circuit…" />
+        <button id="player-search-btn" type="button">Rechercher</button>
+      </div>
+      <p id="player-count" class="result-count"></p>
       <div class="table-wrap">
         <table id="players-table">
           <thead>
             <tr>
               <th>#</th>
               <th>Joueur</th>
-              <th>Club</th>
-              <th>Catégorie</th>
+              <th>Pays</th>
+              <th>Circuit</th>
               <th>Points</th>
-              <th>Matchs</th>
-              <th>Victoires</th>
-              <th>% vict.</th>
+              <th>Titres</th>
             </tr>
           </thead>
           <tbody></tbody>
