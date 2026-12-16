@@ -16,26 +16,63 @@ document.querySelectorAll('.nav-btn').forEach((btn) => {
   btn.addEventListener('click', () => showTab(btn.dataset.tab));
 });
 
-async function loadPlayers() {
-  const players = await fetchJson('/api/players');
+let allPlayers = [];
+let playerFilter = 'all';
+
+function playerFilterMatches(p) {
+  if (playerFilter === 'ATP' || playerFilter === 'WTA') return p.circuit === playerFilter;
+  if (playerFilter === 'FR') return p.country === 'France';
+  if (playerFilter === 'top10') {
+    const circuitRank = allPlayers
+      .filter((x) => x.circuit === p.circuit)
+      .sort((a, b) => b.points - a.points)
+      .findIndex((x) => x.id === p.id) + 1;
+    return circuitRank <= 10;
+  }
+  return true;
+}
+
+function renderPlayers() {
+  const query = document.getElementById('player-search').value.trim().toLowerCase();
+  const filtered = allPlayers
+    .filter(playerFilterMatches)
+    .filter((p) => !query || `${p.name} ${p.country} ${p.circuit}`.toLowerCase().includes(query))
+    .sort((a, b) => b.points - a.points);
   const tbody = document.querySelector('#players-table tbody');
   tbody.innerHTML = '';
-  players.forEach((p) => {
-    const winRate = p.matches ? Math.round((p.wins / p.matches) * 100) : 0;
+  document.getElementById('player-count').textContent =
+    `${filtered.length} joueur${filtered.length > 1 ? 's' : ''} affiché${filtered.length > 1 ? 's' : ''}`;
+  filtered.forEach((p, i) => {
+    const rank = i + 1;
     const tr = document.createElement('tr');
-    if (p.rank <= 3) tr.className = `rank-${p.rank}`;
+    if (rank <= 3) tr.className = `rank-${rank}`;
     tr.innerHTML = `
-      <td>${p.rank}</td>
+      <td>${rank}</td>
       <td><strong>${p.name}</strong></td>
-      <td>${p.club}</td>
-      <td><span class="badge ${p.category === 'Junior' ? 'orange' : 'green'}">${p.category}</span></td>
+      <td>${p.flag} ${p.country}</td>
+      <td><span class="badge ${p.circuit === 'ATP' ? 'green' : 'orange'}">${p.circuit}</span></td>
       <td>${p.points}</td>
-      <td>${p.matches}</td>
-      <td>${p.wins}</td>
-      <td>${winRate}%</td>`;
+      <td>${p.titles}</td>`;
     tbody.appendChild(tr);
   });
 }
+
+async function loadPlayers() {
+  allPlayers = await fetchJson('/api/players');
+  renderPlayers();
+}
+
+document.querySelectorAll('.chip').forEach((chip) => {
+  chip.addEventListener('click', () => {
+    document.querySelectorAll('.chip').forEach((c) => c.classList.remove('active'));
+    chip.classList.add('active');
+    playerFilter = chip.dataset.filter;
+    renderPlayers();
+  });
+});
+
+document.getElementById('player-search-btn').addEventListener('click', renderPlayers);
+document.getElementById('player-search').addEventListener('input', renderPlayers);
 
 function statusBadge(status) {
   if (status === 'Inscriptions ouvertes') return `<span class="badge green">${status}</span>`;
