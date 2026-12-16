@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Axel Tennis — Classement, compétitions et terrains</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="ball">🎾</span>
+      <span>Axel Tennis</span>
+    </div>
+    <nav>
+      <button class="nav-btn active" data-tab="classement">Classement</button>
+      <button class="nav-btn" data-tab="competitions">Compétitions</button>
+      <button class="nav-btn" data-tab="terrains">Terrains</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="classement" class="tab active">
+      <h1>Classement</h1>
+      <p class="subtitle">Classement du club, mis à jour après chaque match.</p>
+      <div class="table-wrap">
+        <table id="players-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Joueur</th>
+              <th>Club</th>
+              <th>Catégorie</th>
+              <th>Points</th>
+              <th>Matchs</th>
+              <th>Victoires</th>
+              <th>% vict.</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="competitions" class="tab">
+      <h1>Compétitions</h1>
+      <p class="subtitle">Tournois et championnats à venir.</p>
+      <div id="tournaments-list" class="cards"></div>
+    </section>
+
+    <section id="terrains" class="tab">
+      <h1>Où jouer ?</h1>
+      <p class="subtitle">Les lieux où il y a du tennis, près de chez vous.</p>
+      <div id="map"></div>
+      <div id="courts-list" class="cards"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Axel Tennis — classement, compétitions et terrains.</p>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
