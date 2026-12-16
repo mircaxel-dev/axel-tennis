@@ -17,6 +17,7 @@
       <button class="nav-btn active" data-tab="classement">Classement</button>
       <button class="nav-btn" data-tab="competitions">Compétitions</button>
       <button class="nav-btn" data-tab="terrains">Terrains</button>
+      <button class="nav-btn" data-tab="clubs">Clubs</button>
       <button class="nav-btn" data-tab="monclassement">Mon classement</button>
     </nav>
   </header>
@@ -70,6 +71,22 @@
       <p id="court-count" class="result-count"></p>
       <div id="map"></div>
       <div id="courts-list" class="cards"></div>
+    </section>
+
+    <section id="clubs" class="tab">
+      <h1>Clubs de France</h1>
+      <p class="subtitle" id="clubs-subtitle">Les clubs de tennis de France — recensement officiel du ministère des Sports et OpenStreetMap.</p>
+      <div class="search-bar">
+        <input id="club-search" type="search" placeholder="Rechercher un club, une ville, un département…" />
+        <button id="club-search-btn" type="button">Rechercher</button>
+      </div>
+      <p id="clubs-count" class="result-count"></p>
+      <h2 id="local-title">Recensement officiel</h2>
+      <div id="clubs-list" class="cards"></div>
+      <div id="osm-area" hidden>
+        <h2>Autres lieux trouvés (OpenStreetMap)</h2>
+        <div id="osm-list" class="cards"></div>
+      </div>
     </section>
 
     <section id="monclassement" class="tab">
