@@ -55,4 +55,19 @@ const courts = [
   { id: 8, name: 'Courts Suzanne Lenglen', address: '2 rue Louis Armand, 75015 Paris', surface: 'Terre battue', indoor: false, count: 10, lat: 48.8309, lon: 2.2749 },
 ];
 
-module.exports = { players, tournaments, courts };
+const clubPlayers = [
+  { name: 'Axel Martin', points: 1520 },
+  { name: 'Lucas Bernard', points: 1445 },
+  { name: 'Emma Dubois', points: 1390 },
+  { name: 'Hugo Petit', points: 1280 },
+  { name: 'Chloé Moreau', points: 1215 },
+  { name: 'Nathan Leroy', points: 1130 },
+  { name: 'Léa Fontaine', points: 1060 },
+  { name: 'Théo Girard', points: 985 },
+  { name: 'Manon Roux', points: 920 },
+  { name: 'Enzo Blanc', points: 840 },
+  { name: 'Sarah Klein', points: 760 },
+  { name: 'Maxime Faure', points: 620 },
+];
+
+module.exports = { players, tournaments, courts, clubPlayers };

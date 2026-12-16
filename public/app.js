@@ -10,6 +10,7 @@ function showTab(name) {
   document.getElementById(name).classList.add('active');
   document.querySelector(`.nav-btn[data-tab="${name}"]`).classList.add('active');
   if (name === 'terrains') initMap();
+  if (name === 'monclassement') initMyRanking();
 }
 
 document.querySelectorAll('.nav-btn').forEach((btn) => {
@@ -73,6 +74,93 @@ document.querySelectorAll('.chip').forEach((chip) => {
 
 document.getElementById('player-search-btn').addEventListener('click', renderPlayers);
 document.getElementById('player-search').addEventListener('input', renderPlayers);
+
+let myRankingInit = false;
+let myCredential = null;
+
+async function initMyRanking() {
+  if (myRankingInit) return;
+  myRankingInit = true;
+  try {
+    const cfg = await fetchJson('/api/config');
+    if (!cfg.googleClientId) {
+      showSigninError('La connexion Google n\'est pas encore configurée sur le serveur (variable GOOGLE_CLIENT_ID manquante).');
+      return;
+    }
+    for (let i = 0; i < 50 && !(window.google && window.google.accounts && window.google.accounts.id); i += 1) {
+      await new Promise((r) => setTimeout(r, 100));
+    }
+    if (!(window.google && window.google.accounts && window.google.accounts.id)) {
+      showSigninError('Impossible de charger la connexion Google. Vérifie ta connexion et réessaie.');
+      return;
+    }
+    window.google.accounts.id.initialize({
+      client_id: cfg.googleClientId,
+      callback: onGoogleSignIn,
+    });
+    window.google.accounts.id.renderButton(document.getElementById('google-btn'), {
+      theme: 'outline',
+      size: 'large',
+      text: 'signin_with',
+      shape: 'pill',
+      locale: 'fr',
+    });
+  } catch {
+    showSigninError('Erreur lors du chargement de la configuration de connexion.');
+  }
+}
+
+function showSigninError(message) {
+  const el = document.getElementById('signin-error');
+  el.textContent = message;
+  el.hidden = false;
+}
+
+function onGoogleSignIn(response) {
+  myCredential = response.credential;
+  loadMyRanking();
+}
+
+async function loadMyRanking() {
+  try {
+    const res = await fetch('/api/me/ranking', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ credential: myCredential }),
+    });
+    if (!res.ok) {
+      myCredential = null;
+      showSigninError('Connexion refusée. Réessaie avec ton compte Gmail.');
+      return;
+    }
+    const data = await res.json();
+    document.getElementById('signin-area').hidden = true;
+    document.getElementById('my-ranking-area').hidden = false;
+    document.getElementById('my-name').textContent = data.user.name;
+    document.getElementById('my-email').textContent = data.user.email;
+    const img = document.getElementById('my-picture');
+    if (data.user.picture) img.src = data.user.picture;
+    else img.hidden = true;
+    document.getElementById('my-rank').textContent = `${data.rank}`;
+    document.getElementById('my-rank-label').textContent = `sur ${data.total} au club — ${data.points} pts`;
+    const tbody = document.querySelector('#club-table tbody');
+    tbody.innerHTML = '';
+    data.table.forEach((p) => {
+      const tr = document.createElement('tr');
+      if (p.you) tr.className = 'you-row';
+      tr.innerHTML = `<td>${p.rank}</td><td>${p.name}${p.you ? ' (toi)' : ''}</td><td>${p.points}</td>`;
+      tbody.appendChild(tr);
+    });
+  } catch {
+    showSigninError('Erreur réseau. Réessaie.');
+  }
+}
+
+document.getElementById('logout-btn').addEventListener('click', () => {
+  myCredential = null;
+  document.getElementById('my-ranking-area').hidden = true;
+  document.getElementById('signin-area').hidden = false;
+});
 
 function statusBadge(status) {
   if (status === 'Inscriptions ouvertes') return `<span class="badge green">${status}</span>`;
