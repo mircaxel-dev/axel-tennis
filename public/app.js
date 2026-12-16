@@ -63,6 +63,8 @@ async function loadTournaments() {
 }
 
 let map = null;
+let markers = [];
+let allCourts = [];
 
 function initMap() {
   if (map) return;
@@ -73,15 +75,30 @@ function initMap() {
   loadCourts();
 }
 
-async function loadCourts() {
-  const courts = await fetchJson('/api/courts');
+function clearMarkers() {
+  markers.forEach((m) => map.removeLayer(m));
+  markers = [];
+}
+
+function courtMatches(c, query) {
+  const haystack = `${c.name} ${c.address} ${c.surface} ${c.indoor ? 'indoor' : 'exterieur extérieur'}`.toLowerCase();
+  return haystack.includes(query);
+}
+
+function renderCourts() {
+  const query = document.getElementById('court-search').value.trim().toLowerCase();
+  const filtered = query ? allCourts.filter((c) => courtMatches(c, query)) : allCourts;
   const list = document.getElementById('courts-list');
   list.innerHTML = '';
-  courts.forEach((c) => {
+  document.getElementById('court-count').textContent =
+    `${filtered.length} lieu${filtered.length > 1 ? 'x' : ''} trouvé${filtered.length > 1 ? 's' : ''}`;
+  clearMarkers();
+  filtered.forEach((c) => {
     if (map) {
-      L.marker([c.lat, c.lon])
+      const marker = L.marker([c.lat, c.lon])
         .addTo(map)
         .bindPopup(`<strong>${c.name}</strong><br>${c.address}<br>${c.count} court(s) — ${c.surface}`);
+      markers.push(marker);
     }
     const card = document.createElement('div');
     card.className = 'card';
@@ -93,7 +110,20 @@ async function loadCourts() {
       <a href="https://www.openstreetmap.org/?mlat=${c.lat}&mlon=${c.lon}#map=16/${c.lat}/${c.lon}" target="_blank" rel="noopener">Voir sur la carte →</a>`;
     list.appendChild(card);
   });
+  if (map && filtered.length === 1) {
+    map.setView([filtered[0].lat, filtered[0].lon], 14);
+  } else if (map) {
+    map.setView([48.8566, 2.3522], 12);
+  }
 }
+
+async function loadCourts() {
+  allCourts = await fetchJson('/api/courts');
+  renderCourts();
+}
+
+document.getElementById('court-search-btn').addEventListener('click', renderCourts);
+document.getElementById('court-search').addEventListener('input', renderCourts);
 
 showTab('classement');
 loadPlayers();
