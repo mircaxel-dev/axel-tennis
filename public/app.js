@@ -70,7 +70,7 @@ let allCourts = [];
 
 function initMap() {
   if (map) return;
-  map = L.map('map').setView([48.8566, 2.3522], 12);
+  map = L.map('map').setView([20, 0], 2);
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
     attribution: '&copy; OpenStreetMap contributors',
   }).addTo(map);
@@ -112,10 +112,15 @@ function renderCourts() {
       <a href="https://www.openstreetmap.org/?mlat=${c.lat}&mlon=${c.lon}#map=16/${c.lat}/${c.lon}" target="_blank" rel="noopener">Voir sur la carte →</a>`;
     list.appendChild(card);
   });
-  if (map && filtered.length === 1) {
-    map.setView([filtered[0].lat, filtered[0].lon], 14);
-  } else if (map) {
-    map.setView([48.8566, 2.3522], 12);
+  if (map) {
+    if (filtered.length === 1) {
+      map.setView([filtered[0].lat, filtered[0].lon], 14);
+    } else if (filtered.length > 1) {
+      const bounds = L.latLngBounds(filtered.map((c) => [c.lat, c.lon]));
+      map.fitBounds(bounds, { padding: [40, 40] });
+    } else {
+      map.setView([20, 0], 2);
+    }
   }
 }
 

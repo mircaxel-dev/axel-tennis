@@ -27,12 +27,14 @@ const tournaments = [
 ];
 
 const courts = [
-  { id: 1, name: 'TC Central', address: '12 avenue du Sport', surface: 'Terre battue', indoor: false, count: 6, lat: 48.8566, lon: 2.3522 },
-  { id: 2, name: 'Racquet Club', address: '5 rue des Champions', surface: 'Dur', indoor: true, count: 4, lat: 48.8738, lon: 2.2950 },
-  { id: 3, name: 'AS Tennis Sud', address: '30 chemin du Court', surface: 'Gazon synthétique', indoor: false, count: 3, lat: 48.8330, lon: 2.3250 },
-  { id: 4, name: 'Complexe Municipal Nord', address: '1 allée des Tennis', surface: 'Dur', indoor: false, count: 2, lat: 48.8990, lon: 2.3400 },
-  { id: 5, name: 'Tennis Club de l\'Ouest', address: '22 boulevard Ouest', surface: 'Terre battue', indoor: false, count: 4, lat: 48.8420, lon: 2.2500 },
-  { id: 6, name: 'Hall Tennis Indoor Est', address: '8 rue du Rideau', surface: 'Dur', indoor: true, count: 5, lat: 48.8620, lon: 2.4200 },
+  { id: 1, name: 'Stade Roland-Garros', address: '2 avenue Gordon Bennett, 75016 Paris', surface: 'Terre battue', indoor: false, count: 22, lat: 48.8468, lon: 2.2502 },
+  { id: 2, name: 'All England Lawn Tennis Club (Wimbledon)', address: 'Church Road, Londres, Royaume-Uni', surface: 'Gazon', indoor: false, count: 39, lat: 51.4340, lon: -0.2144 },
+  { id: 3, name: 'USTA Billie Jean King National Tennis Center (US Open)', address: 'Flushing Meadows, New York, États-Unis', surface: 'Dur (Laykold)', indoor: false, count: 33, lat: 40.7505, lon: -73.8459 },
+  { id: 4, name: 'Melbourne Park (Open d\'Australie)', address: 'Olympic Boulevard, Melbourne, Australie', surface: 'Dur (GreenSet)', indoor: false, count: 33, lat: -37.8206, lon: 144.9833 },
+  { id: 5, name: 'Monte-Carlo Country Club', address: '155 avenue Princesse Grace, Roquebrune-Cap-Martin', surface: 'Terre battue', indoor: false, count: 24, lat: 43.7516, lon: 7.4368 },
+  { id: 6, name: 'La Caja Mágica (Mutua Madrid Open)', address: 'Camino de Perales, Madrid, Espagne', surface: 'Terre battue', indoor: false, count: 17, lat: 40.3828, lon: -3.6855 },
+  { id: 7, name: 'Foro Italico (Internazionali d\'Italia)', address: 'Viale de Gladiatori, Rome, Italie', surface: 'Terre battue', indoor: false, count: 11, lat: 41.9295, lon: 12.4664 },
+  { id: 8, name: 'Courts Suzanne Lenglen', address: '2 rue Louis Armand, 75015 Paris', surface: 'Terre battue', indoor: false, count: 10, lat: 48.8309, lon: 2.2749 },
 ];
 
 module.exports = { players, tournaments, courts };
