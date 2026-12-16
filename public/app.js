@@ -50,13 +50,15 @@ async function loadTournaments() {
     const date = new Date(t.date).toLocaleDateString('fr-FR', {
       weekday: 'long', day: 'numeric', month: 'long', year: 'numeric',
     });
+    const badgeClass = t.category === 'Grand Chelem' ? 'orange' : 'green';
     const card = document.createElement('div');
     card.className = 'card';
     card.innerHTML = `
       <h3>${t.name}</h3>
       <p class="meta">📍 ${t.place}</p>
       <p class="meta">📅 ${date}</p>
-      <p class="meta">🏆 ${t.category}</p>
+      <p class="meta">👥 ${t.type}</p>
+      <span class="badge ${badgeClass}">${t.category}</span>
       ${statusBadge(t.status)}`;
     list.appendChild(card);
   });
