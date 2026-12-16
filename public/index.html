@@ -17,6 +17,7 @@
       <button class="nav-btn active" data-tab="classement">Classement</button>
       <button class="nav-btn" data-tab="competitions">Compétitions</button>
       <button class="nav-btn" data-tab="terrains">Terrains</button>
+      <button class="nav-btn" data-tab="monclassement">Mon classement</button>
     </nav>
   </header>
 
@@ -70,6 +71,39 @@
       <div id="map"></div>
       <div id="courts-list" class="cards"></div>
     </section>
+
+    <section id="monclassement" class="tab">
+      <h1>Mon classement</h1>
+      <p class="subtitle">Connecte-toi avec ton compte Gmail pour voir ton classement au club.</p>
+      <div id="signin-area" class="card signin-card">
+        <p>🔐 Connexion requise pour voir ton classement</p>
+        <div id="google-btn"></div>
+        <p id="signin-error" class="signin-error" hidden></p>
+      </div>
+      <div id="my-ranking-area" hidden>
+        <div class="card profile-card">
+          <img id="my-picture" alt="" />
+          <div>
+            <h3 id="my-name"></h3>
+            <p class="meta" id="my-email"></p>
+          </div>
+          <div class="my-rank">
+            <span class="rank-big" id="my-rank"></span>
+            <span class="meta" id="my-rank-label"></span>
+          </div>
+        </div>
+        <h2>Classement du club</h2>
+        <div class="table-wrap">
+          <table id="club-table">
+            <thead>
+              <tr><th>#</th><th>Membre</th><th>Points</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <button id="logout-btn" type="button" class="logout">Se déconnecter</button>
+      </div>
+    </section>
   </main>
 
   <footer>
@@ -77,6 +111,7 @@
   </footer>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
   <script src="/app.js"></script>
 </body>
 </html>
